@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 300px;
+      background: #07202b;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 24px;
+    }
+    h1 {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: #f17021;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      font-size: 11px;
+      color: #8a8a8a;
+      margin-bottom: 20px;
+    }
+    .divider {
+      height: 1px;
+      background: #0a3d4f;
+      margin: 16px 0;
+    }
+    .instructions {
+      font-size: 12px;
+      color: #b4c7cf;
+      line-height: 1.6;
+    }
+    .instructions ol {
+      padding-left: 16px;
+    }
+    .instructions li {
+      margin-bottom: 8px;
+    }
+    .step-label {
+      color: #f17021;
+      font-weight: 600;
+    }
+    .shortcut {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 11px;
+      background: #0a3d4f;
+      padding: 2px 6px;
+      border-radius: 3px;
+      color: #f17021;
+    }
+  </style>
+</head>
+<body>
+  <h1>GSS Lead Scraper</h1>
+  <p class="subtitle">Extract leads from Google Maps</p>
+
+  <div class="divider"></div>
+
+  <div class="instructions">
+    <ol>
+      <li>Go to <span class="step-label">Google Maps</span></li>
+      <li>Search for businesses (e.g. "accountants in Maidstone")</li>
+      <li>Click the <span class="shortcut">GSS</span> button (bottom-right corner)</li>
+      <li>Click <span class="step-label">Scan Results</span> to extract visible businesses</li>
+      <li>Scroll down in Maps to load more, then scan again</li>
+      <li>Click <span class="step-label">Export CSV</span> or <span class="step-label">Copy to Clipboard</span></li>
+    </ol>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="instructions">
+    <p><span class="step-label">Tip:</span> Click on a business to see its detail panel, then use "Scan This Business" to get phone, website, and address that may not show in the list view.</p>
+  </div>
+</body>
+</html>

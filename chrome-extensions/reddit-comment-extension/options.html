@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 360px;
+      background: #07202b;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 24px;
+    }
+    h1 {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: #f17021;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      font-size: 11px;
+      color: #8a8a8a;
+      margin-bottom: 20px;
+    }
+    .divider {
+      height: 1px;
+      background: #0a3d4f;
+      margin: 16px 0;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      color: #b4c7cf;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    .radio-group {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .radio-group label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: #ffffff;
+      font-size: 13px;
+    }
+    input[type="radio"] {
+      accent-color: #f17021;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 8px 12px;
+      background: #0a3d4f;
+      border: 1px solid #0a3d4f;
+      border-radius: 4px;
+      color: #ffffff;
+      font-size: 13px;
+      font-family: 'Roboto Mono', monospace;
+      outline: none;
+      margin-bottom: 12px;
+    }
+    input[type="text"]:focus {
+      border-color: #f17021;
+    }
+    input[type="text"]::placeholder {
+      color: #8a8a8a;
+    }
+    .key-section {
+      margin-bottom: 8px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #f17021;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #c45a1a;
+    }
+    .status {
+      font-size: 11px;
+      margin-top: 10px;
+      text-align: center;
+      min-height: 16px;
+    }
+    .status.saved { color: #4caf50; }
+    .status.error { color: #f17021; }
+    .cost-note {
+      font-size: 10px;
+      color: #8a8a8a;
+      margin-top: 16px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <h1>GSS Comment Assist</h1>
+  <p class="subtitle">Reddit comment suggestions matched to your voice</p>
+
+  <div class="divider"></div>
+
+  <label>API Provider</label>
+  <div class="radio-group">
+    <label><input type="radio" name="provider" value="openai" checked> OpenAI</label>
+    <label><input type="radio" name="provider" value="claude"> Claude</label>
+  </div>
+
+  <div class="key-section">
+    <label for="openaiKey">OpenAI API Key</label>
+    <input type="text" id="openaiKey" placeholder="sk-..." autocomplete="off">
+  </div>
+
+  <div class="key-section">
+    <label for="claudeKey">Claude API Key (Anthropic)</label>
+    <input type="text" id="claudeKey" placeholder="sk-ant-..." autocomplete="off">
+  </div>
+
+  <button id="saveBtn">Save</button>
+  <p class="status" id="status"></p>
+
+  <div class="cost-note">
+    ~$0.001-0.002 per comment (GPT-4o-mini / Claude Haiku).<br>
+    At 20 comments/day, that is under $1/month.
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
